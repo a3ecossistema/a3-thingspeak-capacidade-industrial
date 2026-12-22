@@ -25,6 +25,12 @@ Seis campos, em intervalo de 15 minutos:
 
 A leitura econômica está em field6: abaixo de 1 significa que a capacidade disponível não cobre a demanda prevista, ou seja, falta recurso para atender o que já está previsto.
 
+## Canal publicado
+
+- Página pública: https://thingspeak.mathworks.com/channels/3626501
+- Leitura sem chave: https://api.thingspeak.com/channels/3626501/feeds.json?results=10
+- 96 amostras importadas (24 horas, de 15 em 15 minutos), confirmadas pela API: `last_entry_id` 96.
+
 ## Estrutura
 
 - `scripts/gerar_serie.py`: gera 24 horas de dados simulados, de forma determinística.
@@ -32,6 +38,18 @@ A leitura econômica está em field6: abaixo de 1 significa que a capacidade dis
 - `data/serie.json`: a mesma série em JSON.
 - `docs/canal.md`: título, descrição, tags e configuração do canal.
 - `docs/leitura.md`: como ler os dados publicamente, sem chave.
+
+## O que foi verificado
+
+- A página do canal abre sem login (HTTP 200, título correto, gráficos presentes).
+- A API devolve os dados sem chave de leitura.
+- A importação das 96 linhas foi confirmada pela própria API do ThingSpeak.
+- O robots.txt do ThingSpeak bloqueia subpastas como /channels/*/charts, mas não a página do canal.
+- NÃO verificado: indexação pelo Google. Busca no mesmo dia não retornou o canal.
+
+## Uso e limites da conta
+
+A conta foi criada na camada gratuita. No cadastro, o perfil informado foi "engenheiro/cientista na indústria"; na pergunta de intenção de uso do ThingSpeak, a resposta registrada foi "projetos pessoais, não comerciais", com a observação de que se trata de demonstração técnica pública com dados simulados, não de uso comercial nem produto em produção. O ThingSpeak informa que usuários comerciais têm apenas avaliação gratuita por tempo limitado; se a A3 for usar o serviço comercialmente, será preciso licença.
 
 ## Como reproduzir
 
