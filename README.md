@@ -29,7 +29,11 @@ A leitura econômica está em field6: abaixo de 1 significa que a capacidade dis
 
 - Página pública: https://thingspeak.mathworks.com/channels/3626501
 - Leitura sem chave: https://api.thingspeak.com/channels/3626501/feeds.json?results=10
-- 96 amostras importadas (24 horas, de 15 em 15 minutos), confirmadas pela API: `last_entry_id` 96.
+- 96 amostras importadas (24 horas, de 15 em 15 minutos), conferidas na API pública: `last_entry_id` 96, 96 entradas devolvidas, ids 1 a 96, de 2026-12-21 00:00:00Z a 23:45:00Z.
+
+### Histórico da importação
+
+Houve duas tentativas. A primeira, com `data/importacao_thingspeak_utc.csv` (7 colunas), falhou: 0 de 96 linhas, com e-mail de erro da plataforma. A segunda, com `data/importacao_thingspeak_template.csv` no formato do modelo oficial (13 colunas), importou as 96 linhas. O arquivo que funciona é o do modelo.
 
 ## Estrutura
 
